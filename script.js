@@ -1,8 +1,8 @@
-//your code here
 let dragged;
 
 document.querySelectorAll('.draggable').forEach(div => {
-  // When drag starts
+
+  // When dragging starts
   div.addEventListener('dragstart', (e) => {
     dragged = e.target;
     e.dataTransfer.effectAllowed = 'move';
@@ -13,7 +13,17 @@ document.querySelectorAll('.draggable').forEach(div => {
     e.preventDefault();
   });
 
-  // Swap images when dropped
+  // Optional visual feedback
+  div.addEventListener('dragenter', (e) => {
+    if (e.target !== dragged) {
+      e.target.classList.add('drag-over');
+    }
+  });
+  div.addEventListener('dragleave', (e) => {
+    e.target.classList.remove('drag-over');
+  });
+
+  // Swap background images on drop
   div.addEventListener('drop', (e) => {
     e.preventDefault();
     if (dragged !== e.target) {
@@ -21,13 +31,6 @@ document.querySelectorAll('.draggable').forEach(div => {
       dragged.style.backgroundImage = e.target.style.backgroundImage;
       e.target.style.backgroundImage = temp;
     }
-  });
-
-  // Optional: Add a dragging visual effect
-  div.addEventListener('dragenter', () => {
-    div.style.transform = 'scale(1.05)';
-  });
-  div.addEventListener('dragleave', () => {
-    div.style.transform = 'scale(1)';
+    e.target.classList.remove('drag-over');
   });
 });
